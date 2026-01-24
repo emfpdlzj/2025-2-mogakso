@@ -16,3 +16,4 @@
 
 #### 3주차
 - 1주차의 fastapi에서 소프트웨어 테스팅을 위한 pytest 로직 공부. 
+- 소감:늘 디버깅을 하거나 print, break point를 이용했는데 Pytest를 사용하니 유용한 것 같다. 
