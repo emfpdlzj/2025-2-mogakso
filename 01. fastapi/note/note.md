@@ -10,7 +10,7 @@ source .venv/bin/activate
 
 pip보다 현업에서 많이사용
 ```zsh
-pip instal poetry
+pip install poetry
 poetry init
 poetry install
 ```
@@ -53,3 +53,6 @@ from pydantic import AwareDatetime
 
 poetry add sqlalchemy-utc
 ```
+
+
+

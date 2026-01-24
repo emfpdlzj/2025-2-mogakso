@@ -15,7 +15,7 @@ class Calendar(SQLModel, table=True):
 
     id: int = Field(default=None, primary_key=True)
     topics: list[str] = Field(
-        sa_type=JSON.with_variant(JSONB(astext_type=Text()), "postgresql"),
+        sa_type=JSON().with_variant(JSONB(astext_type=Text()), "postgresql"),
         description="게스트와 나눌 주제",
     )
     # list[str]: 문자열을 항목으로 갖는 리스트형 객체. DB에서 JSON 자료형으로 다룸.
@@ -26,19 +26,19 @@ class Calendar(SQLModel, table=True):
     host_id: int = Field(foreign_key="users.id", unique=True)
     host: "User" = Relationship(
         back_populates="calendar",
-        sa_relationship_kwargs={"userlist": False, "single_parent": True},
+        sa_relationship_kwargs={"uselist": False, "single_parent": True},
         # sa_relationship_kwargs: SQLModel의 Relationship()에서, 내부적으로 생성되는 SQLAlchemy relationship()에 그대로 넘겨줄 옵션들(kwargs)
     )
     # 호스트가 캘린더를 갖는다가 자연스러우니, 캘린더에서 호스트로 관계. -> 캘린더가 호스트에 속한다.
     # 캘린더는 반드시 한 호스트만 가지므로 unique 인자를 줌.
-    time_slots = list["TimeSlot"] = Relationship(back_populates="calendar")
+    time_slots: list["TimeSlot"] = Relationship(back_populates="calendar")
     bookings: list["Booking"] = Relationship(back_populates="time_slot")
     created_at: AwareDatetime = Field(
         default=None,
         nullable=False,
         sa_type=UtcDateTime,
         sa_column_kwargs={
-            "server_default": func.now(),
+            "serv er_default": func.now(),
         },
     )
 
@@ -64,7 +64,7 @@ class TimeSlot(SQLModel, table=True):
         description="예약 가능한 요일들",
     )
 
-    claendar_id: int = Field(foreign_key="calendars.id")
+    calendar_id: int = Field(foreign_key="calendars.id")
     calendar: Calendar = Relationship(back_populates="time_slots")
     created_at: AwareDatetime = Field(
         default=None,
@@ -98,7 +98,7 @@ class Booking(SQLModel, table=True):
     time_slot: TimeSlot = Relationship(back_populates="bookings")
 
     guest_id: int = Field(foreign_key="users.id")
-    guest: "User" = Relationship(back_populates="boo  ")
+    guest: "User" = Relationship(back_populates="bookings")
 
     created_at: AwareDatetime = Field(
         default=None,
