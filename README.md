@@ -6,6 +6,7 @@
 01.fastapi : 1주차, 3주차, 4주차 공부 
 02.javascript : 2주차 공부
 03.django: 5,6주차 공부
+04.http: 7주차 공부
 ```
 #### 1주차
 - fastapi 기본세팅, db 및 oracle, SQLModel 공부. DB 및 기본로직 설계
